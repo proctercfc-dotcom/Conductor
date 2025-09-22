@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Conductor's Lament</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d;
+            background-image:
+                linear-gradient(45deg, #1f1c2c 25%, transparent 25%),
+                linear-gradient(-45deg, #1f1c2c 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #1f1c2c 75%),
+                linear-gradient(-45deg, transparent 75%, #1f1c2c 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            padding: 2rem;
+        }
+        .card {
+            background-color: #2c2f45;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            border: 2px solid #585d85;
+        }
+        .accent-text {
+            color: #a78bfa;
+        }
+        .accent-bg {
+            background-color: #a78bfa;
+        }
+        .text-neon-pink { color: #ff00ff; }
+        .bg-neon-pink { background-color: #ff00ff; }
+        .btn-neon {
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px rgba(255, 0, 255, 0.5);
+        }
+        .btn-neon:hover {
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.8), inset 0 0 5px rgba(255, 0, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        .reveal-btn {
+            cursor: pointer;
+            color: #a78bfa;
+            text-decoration: underline;
+            font-weight: bold;
+            transition: color 0.2s ease;
+        }
+        .reveal-btn:hover {
+            color: #ff00ff;
+        }
+        .revealed-content {
+            border-left: 3px solid #ff00ff;
+            padding-left: 1rem;
+            margin-top: 1rem;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 15px #ff00ff; }
+            50% { box-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff; }
+        }
+        .card:nth-child(2) { animation: glow 2s ease-in-out infinite; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="container mx-auto text-center">
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-4 sm:mb-6 text-neon-pink drop-shadow-lg">
+            A Glimpse Into the Northern Glamour
+        </h1>
+        <p class="text-xl sm:text-2xl mb-10 text-gray-300">
+            The Northern Conductor's Life: A Non-Exhaustive List of Perks
+        </p>
+
+        <!-- Card 1: The Awful Hours -->
+        <div class="card p-6 mb-8 transform hover:rotate-2 hover:scale-105 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4 accent-text">The "Flexible" Schedule</h2>
+            <p class="text-lg text-gray-300 leading-relaxed">
+                Enjoy waking up at 3 AM to see a sunrise you can't actually appreciate because you're worried about a signal failure. Or better yet, work a 16-hour shift and get home just in time to see your dog's tail wag as you pass out on the couch. Every day is a surprise!
+            </p>
+            <div class="mt-4">
+                <p class="text-gray-400">Want to know the best part? <span class="reveal-btn" data-target="schedule-reveal">Click here.</span></p>
+                <div id="schedule-reveal" class="revealed-content hidden text-sm text-left mt-2">
+                    <p>It's not just the hours. It's the absolute thrill of announcing a 45-minute delay due to "staffing issues" while the 05:43 to Manchester has already been cancelled.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Dealing with People -->
+        <div class="card p-6 mb-8 transform hover:-rotate-2 hover:scale-105 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4 text-neon-pink">The Adoring Public</h2>
+            <p class="text-lg text-gray-300 leading-relaxed">
+                You're not just a conductor; you're a therapist, a lost-and-found expert, and a human GPS. You get to explain for the 100th time why the express train isn't stopping at "that one station." The passengers love you so much, they show their affection by yelling about delays.
+            </p>
+            <div class="mt-4">
+                <p class="text-gray-400">Think that's bad? <span class="reveal-btn" data-target="people-reveal">Click here to learn more.</span></p>
+                <div id="people-reveal" class="revealed-content hidden text-sm text-left mt-2">
+                    <p>Nothing says "I love my job" like explaining to a drunk stag party that you can't, in fact, "just pop the train back a bit" to retrieve their lost inflatable banana.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: The Breakdowns -->
+        <div class="card p-6 mb-8 transform hover:rotate-3 hover:scale-105 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4 accent-text">The Scenic Detours</h2>
+            <p class="text-lg text-gray-300 leading-relaxed">
+                Nothing beats the thrill of a mid-journey mechanical failure. You get to spend quality time with a few hundred strangers in the middle of a cornfield, listening to their collective sighs of frustration. It’s a great opportunity for team-building... or a mild existential crisis.
+            </p>
+            <div class="mt-4">
+                <p class="text-gray-400">But wait, there's more! <span class="reveal-btn" data-target="breakdown-reveal">Click to see a special surprise.</span></p>
+                <div id="breakdown-reveal" class="revealed-content hidden text-sm text-left mt-2">
+                    <p>On a Northern train, a "mechanical failure" is often just a fancy term for a toilet that stopped flushing on a humid day. The smell becomes the new landscape.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Button & Call to Action -->
+        <div class="flex flex-col items-center mt-10">
+            <p class="text-lg mb-4 text-gray-400">Feeling inspired? Click below to voice your opinions!</p>
+            <button id="complainBtn" class="bg-neon-pink text-white font-bold py-3 px-8 rounded-full shadow-lg btn-neon">
+                Complain to the Management
+            </button>
+            <div id="messageBox" class="mt-6 p-4 text-lg bg-gray-700 text-gray-200 rounded-lg shadow-md hidden transition-all duration-300">
+                <p>Your complaint has been filed. It will be looked at right after we fix this track switch and the coffee machine.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const complainBtn = document.getElementById('complainBtn');
+        const messageBox = document.getElementById('messageBox');
+        const revealBtns = document.querySelectorAll('.reveal-btn');
+
+        complainBtn.addEventListener('click', () => {
+            messageBox.classList.toggle('hidden');
+        });
+
+        revealBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const targetId = e.target.getAttribute('data-target');
+                const targetElement = document.getElementById(targetId);
+                targetElement.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
